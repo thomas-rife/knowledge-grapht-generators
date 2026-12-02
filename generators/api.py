@@ -1,22 +1,18 @@
 """HTTP wrapper for the questions service (standard library only).
 
-    GENERATORS_SECRET=... GENERATORS_API_KEY=... python3 -m generators.api --port 8787
+    GENERATORS_SECRET=... python3 -m generators.api --port 8787
 
-Endpoints (JSON; every request needs the header X-Generators-Key):
+Endpoints (JSON):
     GET  /health
     GET  /generators                 catalog: ids, formats, settings, presets
     POST /preview   {generator_id, difficulty, settings, format, seed}   sample WITH answer (instructors)
     POST /question  {generator_id, version, difficulty, settings, formats, format}   question + token (students)
     POST /check     {token, response | step_responses}                   mark, explain, diagnose
-
-Only app servers should hold the key; browsers talk to their own app, never to this service.
 """
 from __future__ import annotations
 
 import argparse
-import hmac
 import json
-import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs
 
@@ -57,9 +53,6 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
     def _handle(self, method: str) -> None:
-        key = os.environ.get("GENERATORS_API_KEY", "")
-        if not key or not hmac.compare_digest(self.headers.get("X-Generators-Key", ""), key):
-            return self._send(401, {"error": "Missing or wrong service key."})
         route = ROUTES.get((method, request_path(self.path)))
         if route is None:
             return self._send(404, {"error": "Not found."})

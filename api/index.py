@@ -7,4 +7,8 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
-from generators.api import Handler as handler  # noqa: E402,F401
+from generators.api import Handler  # noqa: E402
+
+
+class handler(Handler):
+    """Expose the shared HTTP handler as a Vercel Python entry point."""
