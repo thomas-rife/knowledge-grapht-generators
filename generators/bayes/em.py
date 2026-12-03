@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from math import comb
 
-from .core import FILL_BLANK, MCQ, STEPS, Generator, InvalidProblem, Option, Param, Problem, Step, Table
+from ..core import FILL_BLANK, MCQ, STEPS, Generator, InvalidProblem, Option, Param, Problem, Step, Table
 
 
 def _nearby(answer: float) -> list:

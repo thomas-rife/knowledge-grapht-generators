@@ -7,11 +7,12 @@ from pathlib import Path
 
 from . import CODE, FILL_BLANK, MCQ, STEPS, make_question
 from .bayes import DoQuery, DSeparation, Enumeration, MaximumLikelihood, VariableElimination
-from .decision import MaximumExpectedUtility, ValueOfInformation
+from .bayes.em import ExpectationStep, MaximizationStep
+from .bayes.em2 import ExpressionEStep, ExpressionMStep
+from .bayes.hmm import BackwardLikelihood, ForwardLikelihood, ViterbiPath
 from .core import as_text
-from .em import ExpectationStep, MaximizationStep
+from .decision import MaximumExpectedUtility, ValueOfInformation
 from .graphs import diagram_to_svg
-from .hmm import BackwardLikelihood, ForwardLikelihood, ViterbiPath
 from .logic import CNFConversion, Entailment, Refutation, Resolution
 from . import python as py
 
@@ -29,6 +30,8 @@ SAMPLES = [
     (DSeparation, 3, "hard", MCQ),
     (ExpectationStep, 2, "medium", STEPS),
     (MaximizationStep, 3, "medium", STEPS),
+    (ExpressionEStep, 2, "medium", MCQ),
+    (ExpressionMStep, 3, "medium", STEPS),
     (ForwardLikelihood, 4, "medium", STEPS),
     (BackwardLikelihood, 3, "medium", STEPS),
     (ViterbiPath, 5, "medium", STEPS),
