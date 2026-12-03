@@ -6,7 +6,8 @@ value, I(x, x_t) is the indicator, Σ_t sums over the T rows of data.
 """
 from __future__ import annotations
 
-from ..core import MCQ, STEPS, Generator, InvalidProblem, Option, Param, Problem, Step, Table
+from ..core import MCQ, STEPS, Diagram, Generator, InvalidProblem, Option, Param, Problem, Step, Table
+from ..graphs import DAG, draw
 
 NAMES = "ABCDEF"
 
@@ -41,6 +42,11 @@ def _children(parents: dict, node: str) -> list:
 
 def _edges(parents: dict) -> str:
     return ", ".join(f"{p} → {c}" for c, ps in parents.items() for p in ps)
+
+
+def _graph_diagram(parents: dict, hidden: str) -> Diagram:
+    dag = DAG(tuple(parents), tuple((p, child) for child, ps in parents.items() for p in ps))
+    return draw(dag, observed=[n for n in parents if n != hidden], query=hidden)
 
 
 def _graph_table(parents: dict, hidden: str) -> Table:
@@ -166,6 +172,7 @@ class ExpressionEStep(Generator):
                 f"Use {h} for the free value, {h}′ for the summed-out copy, and x_t for observed values."
             ),
             data={"parents": parents, "hidden": hidden},
+            diagram=_graph_diagram(parents, hidden),
             tables=[_graph_table(parents, hidden)],
         )
         return problem
@@ -277,6 +284,7 @@ class ExpressionMStep(Generator):
                 f"In the M-step, which expression is the updated {cpt}?"
             ),
             data={"parents": parents, "hidden": hidden, "target": target},
+            diagram=_graph_diagram(parents, hidden),
             tables=[_graph_table(parents, hidden)],
         )
 
