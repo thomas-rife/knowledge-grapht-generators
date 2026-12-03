@@ -11,6 +11,8 @@ import os
 from . import python as py
 from .bayes import DoQuery, DSeparation, Enumeration, MaximumLikelihood, VariableElimination
 from .decision import MaximumExpectedUtility, ValueOfInformation
+from .em import ExpectationStep, MaximizationStep
+from .hmm import BackwardLikelihood, ForwardLikelihood, ViterbiPath
 from .logic import CNFConversion, Entailment, Refutation, Resolution
 
 CODE_RUNNER_ENABLED = os.environ.get("GENERATORS_ENABLE_CODE_RUNNER") == "1"
@@ -23,6 +25,8 @@ _BY_SUBJECT = {
     "Propositional logic": [Entailment(), Resolution(), CNFConversion(), Refutation()],
     "Bayesian networks": [DSeparation(), Enumeration(), VariableElimination(), MaximumLikelihood(), DoQuery()],
     "Decision making": [MaximumExpectedUtility(), ValueOfInformation()],
+    "Expectation maximization": [ExpectationStep(), MaximizationStep()],
+    "Hidden Markov models": [ForwardLikelihood(), BackwardLikelihood(), ViterbiPath()],
 }
 GENERATORS = {g.id: g for gens in _BY_SUBJECT.values() for g in gens}
 SUBJECTS = {g.id: subject for subject, gens in _BY_SUBJECT.items() for g in gens}

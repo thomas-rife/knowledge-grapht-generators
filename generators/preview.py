@@ -9,7 +9,9 @@ from . import CODE, FILL_BLANK, MCQ, STEPS, make_question
 from .bayes import DoQuery, DSeparation, Enumeration, MaximumLikelihood, VariableElimination
 from .decision import MaximumExpectedUtility, ValueOfInformation
 from .core import as_text
+from .em import ExpectationStep, MaximizationStep
 from .graphs import diagram_to_svg
+from .hmm import BackwardLikelihood, ForwardLikelihood, ViterbiPath
 from .logic import CNFConversion, Entailment, Refutation, Resolution
 from . import python as py
 
@@ -25,6 +27,11 @@ SAMPLES = [
     (VariableElimination, 3, "hard", STEPS),
     (MaximumLikelihood, 2, "hard", FILL_BLANK),
     (DSeparation, 3, "hard", MCQ),
+    (ExpectationStep, 2, "medium", STEPS),
+    (MaximizationStep, 3, "medium", STEPS),
+    (ForwardLikelihood, 4, "medium", STEPS),
+    (BackwardLikelihood, 3, "medium", STEPS),
+    (ViterbiPath, 5, "medium", STEPS),
 ]
 PYTHON_SAMPLES = [
     (py.WriteFunction, 1, "hard", CODE),
@@ -120,7 +127,7 @@ def card(gen, q) -> str:
 
 
 def build(path: Path, samples=SAMPLES, title="Generator samples",
-          subtitle="Decision networks and do-queries (Classwork 4), logic (Classwork 2) and Bayes net generators.") -> list:
+          subtitle="Decision networks, logic, Bayesian networks, expectation maximization and hidden Markov models.") -> list:
     questions = [(G(), make_question(G(), seed, d, f)) for G, seed, d, f in samples]
     html = (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
